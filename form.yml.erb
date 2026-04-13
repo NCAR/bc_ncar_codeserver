@@ -1,12 +1,12 @@
-
 ---
 cluster: 
   - "casper"
+  - "derecho"
 form:
   - account
+  - queue
   - bc_num_hours
   - working_dir
-  - queue
 attributes:
   working_dir:
     widget: "path_selector"
@@ -18,14 +18,28 @@ attributes:
     label: "Custom Account"
     widget: select
     options:
-      <%- CustomAccounts.accounts.each do |account| %>
-      - "<%= account.strip %>"
+      <%- CustomAccounts.accounts["cr"].each do |account| %>
+       - [
+         "<%= account.strip %>", "<%= account.strip %>",
+         data-option-for-cluster-derecho: false
+         ]
+    <%- end %>
+      <%- CustomAccounts.accounts["de"].each do |account| %>
+       - [
+         "<%= account.strip %>", "<%= account.strip %>",
+         data-option-for-cluster-casper: false
+         ]
     <%- end %>
   queue:
     label: "Queue"
     widget: select
     options:
-      <%- CustomQueues.queues.each do |queue| %>
-      - "<%= queue.strip %>"
+      <%- CustomQueues.queues["cr"].each do |queue| %>
+      - [ "<%= queue.strip %>", "<%= queue.strip %>",
+          data-exclusive-option-for-cluster-casper: true ]
+    <%- end %>
+      <%- CustomQueues.queues["de"].each do |queue| %>
+      - [ "<%= queue.strip %>", "<%= queue.strip %>",
+          data-exclusive-option-for-cluster-derecho: true ]
     <%- end %>
     cacheable: false
